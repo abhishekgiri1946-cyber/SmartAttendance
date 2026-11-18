@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Face Enrollment</h1>
+<section class="panel narrow">
+<p>Capture face samples only after the student has given informed permission. Keep one student in front of the webcam.</p>
+<form method="post">
+<label>Select student</label>
+<select name="student_id" required><option value="">Choose student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.name }} — {{ s.roll_no }}</option>{% endfor %}</select>
+<button type="submit">Capture &amp; Train Face Model</button>
+</form>
+<p class="hint">A desktop camera window will open. It captures up to 20 samples; press q to stop early.</p>
+</section>
+{% endblock %}

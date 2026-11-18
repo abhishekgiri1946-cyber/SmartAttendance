@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+attendance.db
+face_data/*
+models/*
+!face_data/.gitkeep
+!models/.gitkeep
+.env

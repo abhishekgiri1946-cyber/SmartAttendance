@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mark Attendance</h1>
+<section class="panel narrow">
+<p>Start the webcam recognition process. Only enrolled, consented students with a confident match can be marked.</p>
+<form method="post"><button type="submit">Start Recognition</button></form>
+{% if message %}<div class="result">{{ message }}</div>{% endif %}
+</section>
+{% endblock %}

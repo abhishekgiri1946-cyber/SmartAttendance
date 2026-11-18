@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Student Management</h1>
+<section class="panel">
+<h2>Add student</h2>
+<form method="post" class="form-grid">
+  <div><label>Full name *</label><input name="name" required></div>
+  <div><label>Roll number *</label><input name="roll_no" required></div>
+  <div><label>Course / Branch</label><input name="course" placeholder="B.Tech CSE"></div>
+  <div><label>Email</label><input name="email" type="email"></div>
+  <label class="consent"><input type="checkbox" name="consent" value="yes" required> Student has given informed permission for face enrollment.</label>
+  <div class="full"><button type="submit">Add student</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Registered students</h2>
+{% if students %}
+<table><thead><tr><th>Name</th><th>Roll No.</th><th>Course</th><th>Consent</th><th>Action</th></tr></thead><tbody>
+{% for s in students %}<tr><td>{{ s.name }}</td><td>{{ s.roll_no }}</td><td>{{ s.course or '-' }}</td><td>{{ 'Yes' if s.consent else 'No' }}</td><td><form method="post" action="{{ url_for('delete_student', student_id=s.id) }}" onsubmit="return confirm('Delete this student and their attendance?')"><button class="danger small" type="submit">Delete</button></form></td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="muted">No students added yet.</p>{% endif %}
+</section>
+{% endblock %}
