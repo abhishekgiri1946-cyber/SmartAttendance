@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Attendance Records</h1>
+<section class="panel">
+<form method="get" class="date-filter"><label for="date">Select date</label><input id="date" type="date" name="date" value="{{ selected_date }}"><button type="submit">Show</button></form>
+{% if records %}
+<table><thead><tr><th>Name</th><th>Roll No.</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody>
+{% for r in records %}<tr><td>{{ r.name }}</td><td>{{ r.roll_no }}</td><td>{{ r.attendance_date }}</td><td>{{ r.attendance_time }}</td><td>{{ r.status }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="muted">No attendance found for {{ selected_date }}.</p>{% endif %}
+</section>
+{% endblock %}

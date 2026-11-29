@@ -1,0 +1,129 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.enroll-container {
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.enroll-card {
+    background: var(--panel, #fff);
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    border: 1px solid #ddd;
+}
+
+.enroll-card h2 {
+    margin-top: 0;
+}
+
+.enroll-card label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+.enroll-card select,
+.enroll-card input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.enroll-card button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    color: white;
+    background: #2563eb;
+}
+
+.enroll-card .upload-button {
+    background: #15803d;
+}
+
+.enroll-note {
+    font-size: 14px;
+    opacity: 0.8;
+}
+</style>
+
+<div class="enroll-container">
+
+    <h1>Face Enrollment</h1>
+
+    <p>
+        Student ki informed permission lene ke baad hi face enrollment karein.
+    </p>
+
+    <section class="enroll-card">
+        <h2>1. Webcam Enrollment</h2>
+        <p>Camera ke through face samples capture karein.</p>
+
+        <form method="post">
+            <input type="hidden" name="enrollment_type" value="webcam">
+
+            <label>Select Student</label>
+            <select name="student_id" required>
+                <option value="">Choose student</option>
+                {% for s in students %}
+                <option value="{{ s.id }}">
+                    {{ s.name }} — {{ s.roll_no }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Start Webcam Enrollment</button>
+        </form>
+
+        <p class="enroll-note">
+            Webcam window open hogi aur face samples capture honge.
+        </p>
+    </section>
+
+    <section class="enroll-card">
+        <h2>2. Manual Photo Upload</h2>
+        <p>Computer se student ki multiple face photos select karein.</p>
+
+        <form method="post"
+              action="{{ url_for('enroll') }}"
+              enctype="multipart/form-data">
+
+            <input type="hidden" name="enrollment_type" value="upload">
+
+            <label>Select Student</label>
+            <select name="student_id" required>
+                <option value="">Choose student</option>
+                {% for s in students %}
+                <option value="{{ s.id }}">
+                    {{ s.name }} — {{ s.roll_no }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Upload Face Photos</label>
+            <input
+                type="file"
+                name="face_photo"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                required
+            >
+
+            <button type="submit" class="upload-button">
+                Upload & Enroll Face
+            </button>
+        </form>
+
+        <p class="enroll-note">
+            Clear photos use karein. Har photo mein exactly one face hona chahiye.
+        </p>
+    </section>
+
+</div>
+
+{% endblock %}
